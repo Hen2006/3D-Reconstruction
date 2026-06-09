@@ -28,29 +28,50 @@ Dự án này được chia làm 2 giai đoạn: **Xử lý thuật toán (Googl
 import os
 %cd /content
 
-print("=== 1. CÀI ĐẶT THƯ VIỆN & BIÊN DỊCH COLMAP ===")
+#("=== 1. CÀI ĐẶT THƯ VIỆN & BIÊN DỊCH COLMAP ===")
+import os
+
+%cd /content
+
 !sudo apt-get update -y
 !sudo apt-get install -y cmake make git xorg-dev libgl1-mesa-dev libglew-dev libsqlite3-dev libboost-all-dev libfreeimage-dev libmetis-dev libfftw3-dev libgflags-dev libgoogle-glog-dev liblz4-dev libsuitesparse-dev libceres-dev ninja-build build-essential libopenimageio-dev libopenexr-dev openimageio-tools libcgal-dev libopencv-dev
+
 !rm -rf colmap
 !git clone https://github.com/colmap/colmap.git
-%cd colmap/build
+%cd colmap
+!mkdir build
+%cd build
 !cmake .. -GNinja -DCMAKE_CUDA_ARCHITECTURES=75 -DGUI_ENABLED=OFF -DTESTS_ENABLED=OFF
 !ninja
 !sudo ninja install
 
-print("=== 2. TẢI ẢNH VÀ QUÉT ĐIỂM 3D (BẬT CHẾ ĐỘ MVS) ===")
+#("=== 2. TẢI ẢNH VÀ QUÉT ĐIỂM 3D (BẬT CHẾ ĐỘ MVS) ===")
 %cd /content
 !rm -rf object_images output_full
 !mkdir -p output_full
 !wget -q https://vision.middlebury.edu/mview/data/data/dinoRing.zip
 !unzip -q -o dinoRing.zip -d object_images
 
-# Chạy Colmap MVS
-!colmap automatic_reconstructor --workspace_path /content/output_full --image_path /content/object_images --data_type individual --quality high --single_camera 1 --dense 1
+# Lưu ý: Tham số --dense 1 đã được bật để tạo Point Cloud đặc ruột
+# Gọi colmap bằng đường dẫn đầy đủ của nó (sử dụng đường dẫn cài đặt)
+!/usr/local/bin/colmap automatic_reconstructor \
+    --workspace_path /content/output_full \
+    --image_path /content/object_images \
+    --data_type individual \
+    --quality high \
+    --single_camera 1 \
+    --dense 1
 
-print("--- 📥 ĐANG TẢI FILE VỀ MÁY TÍNH... ---")
+#3. TẢI TẬP ĐIỂM VỀ MÁY (fused.ply)
+#sử dụng hàm tự động tải
 from google.colab import files
-files.download('/content/output_full/dense/0/fused.ply')
+if os.path.exists('/content/output_full/dense/0/fused.ply'):
+    files.download('/content/output_full/dense/0/fused.ply')
+    print("✅ ĐÃ TÌM THẤY VÀ ĐANG TẢI VỀ MÁY!")
+else:
+    print("❌ LỖI KHÔNG TẠO ĐƯỢC MVS POINT CLOUD!")
+#Hoặc vào đường dẫn để tải trực tiếp về
+'/content/output_full/dense/0/fused.ply'
 ```
 *(Kết quả tải về: `fused.ply`. Hãy copy vào thư mục `data/ketqua/`)*
 
