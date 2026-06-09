@@ -14,7 +14,7 @@ Cấu trúc dự án gồm có:
 
 ---
 
-## 🚀 HƯỚNG DẪN DÀNH CHO GIÁO VIÊN CHẤM ĐIỂM
+## 🚀 HƯỚNG DẪN SỬ DỤNG
 
 Dự án này được chia làm 2 giai đoạn: **Xử lý thuật toán (Google Colab)** và **Trực quan hóa kết quả (Máy tính Local)**.
 
@@ -25,9 +25,6 @@ Dự án này được chia làm 2 giai đoạn: **Xử lý thuật toán (Googl
 2. Dán khối mã Python dưới đây vào và nhấn Play. Script sẽ tự động: Cài thư viện -> Tải ảnh Khủng long (hoặc ảnh tuỳ chọn) -> Chạy Colmap tạo Point Cloud -> Tự động tải về máy file kết quả.
 
 ```python
-import os
-%cd /content
-
 #("=== 1. CÀI ĐẶT THƯ VIỆN & BIÊN DỊCH COLMAP ===")
 import os
 
@@ -93,4 +90,4 @@ python src/render_point_cloud.py
 ```
 
 ---
-**=> KẾT LUẬN:** Nhóm đã hoàn thành xuất sắc yêu cầu cơ bản: Trích xuất Tập điểm 3D (Colmap SFM/MVS). Dữ liệu tính toán khổng lồ được xử lý bằng Cloud Computing, và viết mã hiển thị tự động bằng Python cục bộ.
+**=> KẾT LUẬN:** Nhóm đã hoàn thành yêu cầu cơ bản: Trích xuất Tập điểm 3D (Colmap SFM/MVS). Dữ liệu tính toán khổng lồ được xử lý bằng Cloud Computing, và viết mã hiển thị tự động bằng Python cục bộ, vì máy tính cá nhân không thể chạy trực tiếp được colmap và một số vấn đề khi sử dụng máy ảo gg colab nên sản phẩm còn nhiều hạn chế.
