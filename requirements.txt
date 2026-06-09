@@ -3,3 +3,4 @@ numpy
 scipy
 matplotlib
 open3d
+pycolmap
