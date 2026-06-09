@@ -21,7 +21,7 @@ Dự án này được chia làm 2 giai đoạn: **Xử lý thuật toán (Googl
 ### PHẦN 1: TẠO TẬP ĐIỂM BẰNG COLMAP (TRÊN MÁY CHỦ GOOGLE COLAB)
 Để quá trình chạy mượt mà và không gặp lỗi thiếu thư viện C++ (CUDA), toàn bộ quá trình tạo Point Cloud (SFM/MVS) được tự động hóa trên GPU T4 của Google Colab.
 
-1. Truy cập [Google Colab](https://colab.research.google.com/), chọn Runtime -> **T4 GPU**.
+1. Truy cập [Google Colab](https://colab.research.google.com/drive/1XAPNF6-9tcfss6cxy0KUlfHAZqYNhMEZ?usp=sharing), chọn Runtime -> **T4 GPU**.
 2. Dán khối mã Python dưới đây vào và nhấn Play. Script sẽ tự động: Cài thư viện -> Tải ảnh Khủng long (hoặc ảnh tuỳ chọn) -> Chạy Colmap tạo Point Cloud -> Tự động tải về máy file kết quả.
 
 ```python
